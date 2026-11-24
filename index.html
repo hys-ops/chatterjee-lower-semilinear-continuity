@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The exact local range of Chatterjee’s population rank correlation for lower semilinear copulas, with a manuscript and Lean replay.">
+<title>Weak continuity points of Chatterjee’s rank correlation for lower semilinear copulas</title>
+<style>
+:root{color-scheme:light;--ink:#201d2b;--muted:#575467;--bg:#f8f5ef;--card:#fffcf7;--accent:#36336f;--line:#dad3c8;--soft:#ebe5f3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1.04rem/1.65 system-ui,sans-serif}.wrap{max-width:72rem;margin:auto;padding:clamp(1rem,4.5vw,4rem)}header{border-bottom:1px solid var(--line);padding-bottom:2rem}.eyebrow{font-size:.83rem;text-transform:uppercase;letter-spacing:.14em;font-weight:750;color:var(--accent)}h1,h2,h3{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(2.4rem,6vw,4.8rem);max-width:23ch;margin:.65rem 0 1.15rem;letter-spacing:-.045em}h2{font-size:2.05rem;margin:.4rem 0 .85rem}h3{font-size:1.35rem;margin:.3rem 0 .7rem}p{margin:.45rem 0 .9rem}a{color:var(--accent);text-underline-offset:.18em}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.lead{font-size:1.18rem;max-width:65ch}.nav,.downloads{display:flex;flex-wrap:wrap;gap:.65rem 1rem;margin-top:1rem}.downloads a{padding:.5rem .85rem;border:1px solid var(--accent);border-radius:.35rem;font-weight:700}.downloads a:first-child{color:white;background:var(--accent)}section{margin:2.4rem 0}.panel,.step{background:var(--card);border:1px solid var(--line);border-radius:.35rem;padding:clamp(.85rem,2vw,1.35rem)}.panel{border-left:4px solid var(--accent)}.common,.end{background:var(--soft);text-align:center;padding:.6rem;margin:.7rem auto;max-width:45rem;border:1px solid var(--line);border-radius:.4rem}.diagram{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.diagram article{border:1px solid var(--line);padding:.75rem;background:var(--card);border-radius:.35rem}.diagram h3{margin-top:.2rem}.diagram ol{padding-left:1.3rem}.diagram li+li{margin-top:.4rem}.arrow{text-align:center;color:var(--accent);font-size:1.4rem;line-height:1}.steps{display:grid;gap:.65rem}.step p:last-child{margin-bottom:0}code{overflow-wrap:anywhere;color:#26225f}li+li{margin-top:.35rem}figcaption,.muted,footer{color:var(--muted)}figure{margin:0}footer{border-top:1px solid var(--line);padding-top:1rem}@media(max-width:43rem){.diagram{grid-template-columns:1fr}h2{font-size:1.7rem}}
+
+.common{overflow-wrap:anywhere}</style>
+</head>
+<body><main class="wrap">
+<header>
+<p class="eyebrow">Research manuscript · Dependence measures</p>
+<h1>Weak continuity points of Chatterjee’s rank correlation for lower semilinear copulas</h1>
+<p class="lead">Fix a bivariate lower semilinear copula <i>C</i>. Along sequences in the same class converging to <i>C</i>, the possible limits of Chatterjee’s population rank correlation are exactly <strong>[ξ(<i>C</i>), τ(<i>C</i>)]</strong>, where τ is Kendall’s tau. Each value in the interval can be held exactly at every term of a sequence tending to <i>C</i>.</p>
+<div class="downloads"><a href="files/Lower_Semilinear_Continuity.pdf">Read the 5-page manuscript (PDF)</a><a href="files/Lower_Semilinear_Continuity_Source_and_Lean.zip">LaTeX, Lean, and replay log (ZIP)</a></div>
+<nav class="nav" aria-label="Contents"><a href="#context">Context</a><a href="#proof">Proof map</a><a href="#example">Example</a><a href="#lean">Lean verification</a><a href="#sources">Sources</a></nav>
+</header>
+<section id="context" class="panel">
+<h2>Which continuity question?</h2>
+<p>Fuchs, Limbach and Schürrer determined the possible pairs (τ, ξ) across the lower semilinear class and asked in §3.3 whether ξ is continuous throughout that class. Theorem 1.1 fixes the entire copula and determines the attainable limiting values near it. Weak convergence of copula laws is equivalent to uniform convergence of their distribution functions. This is a population result, not a claim about the sampling behavior of an estimator.</p>
+<p><strong>Continuity holds exactly when ξ(<i>C</i>) = τ(<i>C</i>).</strong> By the published characterization of extreme semilinear copulas, these are exactly the extreme points of the convex class. The known density of extreme points also provides a qualitative route to exact attainment; the written construction gives explicit, one-sided approximants and controls their error.</p>
+</section>
+<section id="proof">
+<h2>Why uniform convergence need not preserve ξ</h2>
+<p>Write δ(<i>t</i>) = <i>C</i>(<i>t</i>, <i>t</i>) and <i>D</i>δ = <i>t</i>δ′ − δ, so 0 ≤ <i>D</i>δ ≤ δ almost everywhere. Lemma 2.1, Eq. (2.6), identifies exactly what survives uniform convergence:</p>
+<p class="common" aria-label="The difference in Chatterjee correlation equals twice the squared weighted derivative error plus a term tending to zero"><strong>ξ(δ<sub>n</sub>) − ξ(δ) = 2 ‖<i>D</i>δ<sub>n</sub> − <i>D</i>δ‖<sup>2</sup><sub><i>L</i>²(d<i>t</i>/<i>t</i>)</sub> + <i>o</i>(1).</strong></p>
+<div class="diagram" aria-label="Two proof steps for the lower and upper extremes of the exact range">
+<article><h3>1. Fence in the possible limits</h3><p>The published diagonal formulas give τ continuity and ξ ≤ τ. Uniform diagonal convergence yields weak convergence of the weighted <i>D</i> terms; expanding the squared norm gives the defect above and the lower bound ξ(δ).</p></article>
+<article><h3>2. Fill the interval at exact levels</h3><p>Approximate δ from above using alternating linear and quadratic pieces with <i>D</i>δ at the endpoint slopes. Their values of ξ equal their values of τ and are at least τ(δ). Interpolating back to δ attains any specified ξ in the interval, exactly on every term.</p></article>
+</div>
+<p class="muted"><strong>Research path.</strong> The project reused the first-order operator <i>t</i>∂<sub><i>t</i></sub> − 1 studied in Riemann-related smoothed-sum work. Here the operator already appears in the known copula identities; the proof uses its weighted squared error and saturates its endpoint constraints. No number-theory theorem is an input.</p>
+</section>
+<section id="example" class="panel">
+<h2>A visible discontinuity</h2>
+<p>For the target δ(<i>t</i>) = <i>t</i><sup>3/2</sup>, ξ = 1/6 and τ = 1/3. There are two constructions worth distinguishing. Theorem 1.1 gives an approximating sequence with ξ exactly 1/3 at every term. Proposition 4.1 gives an explicit geometric-grid family with ξ = τ = 1/(1 + <i>a</i>² + <i>a</i>⁴), tending to 1/3 as <i>a</i> increases to 1.</p>
+<p>The largest local interval width is <strong>3 − 2√2</strong>, attained by δ(<i>t</i>) = <i>t</i><sup>√2</sup>. The numerical bound also follows from the prior global range theorem; Eq. (4.2) gives an exact squared deficit from the maximum.</p>
+</section>
+<section id="lean" class="panel">
+<h2>Lean verification</h2>
+<p>The formal model takes the two classical ratio inequalities as its definition of an admissible diagonal. It proves the rectangle and margin conditions and computes ξ and τ from their partial-derivative integrals on the unit square. It verifies uniform-topology graph closure and exact levels (<code>CopulaLSL.population_clusterSet</code>, <code>CopulaLSL.population_exactLevel</code>), the continuity criterion (<code>CopulaLSL.population_continuousAt_iff</code>), the exact energy defect (<code>CopulaLSL.xi_energy_defect</code>), and the example and sharp local width. The general approximation in Lean uses a finite envelope; the manuscript uses a logarithmic grid, whose explicit geometric specialization is also verified.</p>
+<p>The interpretation of the unit-square integrals as population rank coefficients, the equivalence between weak and uniform convergence here, and the identification of the endpoint slopes with convex extreme points are cited mathematical results. The archive records Lean 4.34.1, independent kernel replay of 24 modules, and axiom comparisons for the 27 public statements in <code>Results.lean</code>. See README, the pinned dependency manifest, and the replay log in the ZIP.</p>
+</section>
+<section id="sources">
+<h2>Sources and disclosure</h2>
+<ul><li><a href="https://arxiv.org/html/2507.23316v1#S3.SS3">Fuchs, Limbach and Schürrer, the continuity question (§3.3)</a></li>
+<li><a href="https://arxiv.org/abs/2501.07961">Durante, Fernández-Sánchez and Úbeda-Flores, extreme semilinear copulas</a></li>
+<li><a href="https://doi.org/10.1214/25-STS1014">Bücher and Dette, weak discontinuity in a broader class</a></li>
+<li><a href="https://doi.org/10.1016/j.amc.2022.127214">Kokol Bukovšek, Košir, Mojškerc and Omladič, density of extreme generators</a></li></ul>
+<p><strong>AI assistance.</strong> OpenAI Codex assisted with proof development, the Lean formalization, and manuscript preparation. Kernel replay is distinct from external peer review.</p>
+</section>
+<footer>Research manuscript and reproducibility resources.</footer>
+</main></body></html>
